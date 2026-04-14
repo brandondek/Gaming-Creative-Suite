@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Generated assets
+models3d/
+optimized/
+concepts/
+outputs/
+
+# Logs
+pipeline.log
+pipeline_state.json

@@ -1,0 +1,275 @@
+{
+  "resistance": {
+    "name": "The Resistance",
+    "era": "Modern Era (2020s-2030s)",
+    "color": "#D4A017",
+    "prefix": "The Resistance, united Earth military in a war-torn world, realistic near-future combat equipment that has seen years of continuous warfare, NOT clean military NOT parade-ready NOT factory-new,\n\nreal-world military color palette: urban gray, concrete dust, mud brown, rust, faded black, dirty white \u2014 colors of a world at war, NOT olive drab NOT bright green NOT cartoonish military,\n\nequipment is battle-scarred but maintained \u2014 welded repair patches, mismatched replacement panels from different sources, field modifications, improvised armor additions bolted on, duct tape and wire fixes alongside high-tech ancient energy systems,\n\nancient energy tech integrated responsibly as glowing amber systems \u2014 power cells, weapon charges, reactor cores \u2014 humanity discovered this energy source and uses it carefully as their edge, they suspect it may be connected to beings they call 'the Eternals' but don't fully understand its origin, the energy is retrofitted into their equipment with respect not recklessness,\n\nglobal unified military \u2014 equipment shows mixed heritage from world's armies melded into one force, standardized where possible but field-modified everywhere,\n\nfunctional military realism, worn but deadly, grit and determination in every design,\n\nclear silhouette, strong shape language, RTS readability,\n\nAAA concept art, ultra-detailed, sharp focus",
+    "negative": "clean military, factory new, pristine, olive drab, bright green camo, cartoon, anime, fantasy armor, medieval, plastic toy, shiny chrome, blurry, low quality, cropped, text, watermark, multiple characters, busy background, gradient background, shadows on ground, extra limbs, deformed, cut off",
+    "style_guide": "WAR-TORN EARTH AESTHETIC: Humanity has united under one banner after years of devastating war. Every piece of equipment tells a story of survival. Nothing is clean. Nothing is new. Everything works because someone kept it working.\n\nMATERIALS: Urban gray steel, concrete dust-coated surfaces, mud-splashed lower panels, rust bleeding through worn paint, faded black tactical coating, dirty white identification markings half-obscured by grime. Welded repair patches of slightly different colored metal. Mismatched replacement parts from different nations' armies now unified.\n\nSURFACE TREATMENT: Battle damage \u2014 bullet dents, shrapnel scarring, welded crack repairs, scorch marks. Field modifications \u2014 improvised armor plates bolted on, extra ammo storage welded to hulls, antenna arrays zip-tied in place. BUT everything is maintained \u2014 weapons are clean where it matters, optics are clear, moving parts are oiled.\n\nENERGY ELEMENTS: Ancient energy tech is humanity's carefully wielded advantage \u2014 warm amber glow from power cells they've learned to harness responsibly. They suspect this energy connects to something they call 'the Eternals' \u2014 they don't know it's the Aeternal's life force. The contrast between rugged human engineering and the elegant amber energy tech they treat with cautious respect is key. Energy integration is deliberate and measured, not reckless.\n\nPROPORTIONS: Grounded and realistic, slightly exaggerated bulk for game readability. Human-scale infantry, realistic vehicle proportions.\n\nDESIGN LANGUAGE: Angular reactive armor panels, exposed bolt heads, visible weld seams, stenciled unit numbers (faded), hazard stripes (worn), mixed-origin equipment unified by shared wear and amber energy systems. Every unit looks like it's been through hell and is ready for more.\n\nEVERY UNIT IS PURPOSE-BUILT FOR WAR: Nothing is civilian repurposed. Every unit \u2014 from workers to capital ships \u2014 was designed and built specifically to win the war between the three factions. Workers harvest resources for the war machine. Vehicles are military-grade. Even support units are battlefield equipment. The war-torn appearance comes from years of continuous deployment, not from being improvised from civilian gear.\n\nTHIS IS NOT: clean sci-fi, parade-ground military, factory-fresh equipment, olive drab everything, civilian equipment\nTHIS IS: purpose-built military-industrial equipment for a species fighting for survival, battle-worn from years of continuous warfare, maintained by determination and held together by grit and alien tech",
+    "team_color": {
+      "sentinel": "#FF00FF",
+      "areas": "shoulder pads, chest emblem, stripe along upper arms, vehicle hood/turret accent stripe",
+      "prompt_hint": "bright vivid magenta accent panels on shoulder pads, chest emblem plate, upper arm stripes, and vehicle accent stripes \u2014 these magenta areas must be flat solid color with no texture or shading"
+    },
+    "units": [
+      {
+        "sc2": "SCV",
+        "name": "Reclaimer",
+        "role": "Worker / Builder",
+        "desc": "Purpose-built military resource hauler, compact tracked chassis with low armored profile, THE MOST IMPORTANT FEATURE: two large hydraulic arms with visible pistons and hydraulic lines mounted on the chassis for grabbing and loading standardized resource capsules from extractors, rear flatbed cargo bay holding 2-3 visible resource capsules (armored cylindrical containers with amber energy glow), armored operator cab at front, small roof-mounted defensive machine gun for last-ditch self-defense, hydraulic arms are the tallest part extending upward, battle-worn urban gray, a logistics vehicle with just enough firepower to survive"
+      },
+      {
+        "sc2": "Marine",
+        "name": "Warden",
+        "role": "Basic Infantry",
+        "desc": "Frontline soldier in bulky ballistic armor, mismatched plates from different nations' armies welded into one suit, urban gray and faded black with mud splatter, ancient energy-charged assault rifle with amber power cell visible, enclosed helmet with scratched visor and field-applied camo tape, reactive armor panels with bullet dents and shrapnel scars, every surface tells a story of combat"
+      },
+      {
+        "sc2": "Marauder",
+        "name": "Breacher",
+        "role": "Anti-Armor Infantry",
+        "desc": "Heavily armored assault suit twice infantry bulk, improvised additional armor plates bolted over factory armor, dual shoulder-mounted grenade launchers powered by retrofitted ancient energy cells glowing amber, thick chest plate with welded repair crack down the center, faded hazard chevrons, rust bleeding through at joints, the heaviest thing on the battlefield held together by welds and willpower"
+      },
+      {
+        "sc2": "Reaper",
+        "name": "Drifter",
+        "role": "Jet Pack Raider",
+        "desc": "Lightweight raider in stripped-down tactical gear, faded black with concrete dust, twin pistols worn smooth from use, compact jet pack jury-rigged with ancient energy thrusters glowing amber, cracked night-ops visor held together with tape, fastest and lightest unit \u2014 sacrificed armor for speed, looks like a survivor not a soldier"
+      },
+      {
+        "sc2": "Ghost",
+        "name": "Specter",
+        "role": "Stealth Sniper",
+        "desc": "Slender operative in worn adaptive camo suit with fraying edges, long-barrel anti-materiel rifle with ancient energy scope glowing amber \u2014 the most advanced tech on any infantry unit, tattered hood and dust-caked face mask, circuit patterns on forearms where ancient energy interfaces with human nervous system, the cleanest weapon on the dirtiest soldier"
+      },
+      {
+        "sc2": "Hellion",
+        "name": "Scorcher",
+        "role": "Fast Attack Vehicle",
+        "desc": "Four-wheeled fast attack buggy, welded scrap armor over original frame, turret-mounted flamethrower fed by ancient energy tank strapped to rear chassis, roll cage reinforced with salvaged steel, mud-caked tires, scorch marks along flanks from its own weapon, faded unit numbers spray-painted on hood, looks like it was built in a warzone because it was"
+      },
+      {
+        "sc2": "Siege Tank",
+        "name": "Bulwark",
+        "role": "Siege Artillery",
+        "desc": "Heavy tracked siege tank, scarred reactive armor with welded repair patches across hull, massive dual-mode cannon with ancient energy capacitors glowing amber along barrel, tracks caked with mud and debris, faded white unit numbers barely visible under grime, improvised cage armor around turret, the backbone of the Resistance ground forces \u2014 battered but devastating"
+      },
+      {
+        "sc2": "Thor",
+        "name": "Titan",
+        "role": "Heavy Assault Mech",
+        "desc": "Massive bipedal assault mech 3x infantry height, dual arm autocannons with worn barrels, shoulder missile pods with mismatched reloads, ancient energy reactor glowing amber through battle-cracked chest vents, legs scarred and dented from years of deployment, improvised armor welded over critical joints, cockpit glass replaced and patched multiple times, humanity's biggest hammer \u2014 kept walking through sheer engineering stubbornness"
+      },
+      {
+        "sc2": "Viking",
+        "name": "Valkyrie",
+        "role": "Transform Air/Ground",
+        "desc": "Transforming fighter-mech, swept wings with patched battle damage, twin engines retrofitted with ancient energy boosters glowing amber, nose-mounted guns with worn muzzles, fuselage scarred and repainted multiple times in urban gray, transformation joints reinforced with field welds, the most complex machine the Resistance maintains \u2014 every transformation is an act of faith in the engineering"
+      },
+      {
+        "sc2": "Medivac",
+        "name": "Lifeline",
+        "role": "Transport Healer",
+        "desc": "Bulky VTOL dropship with four tilt-rotors, hull patched and re-skinned from multiple crash repairs, faded red cross markings under grime, ancient energy healing emitters glowing amber underneath, cargo bay doors dented from hard landings, most critical asset on the battlefield \u2014 every pilot has a kill count of lives saved painted inside the cockpit"
+      },
+      {
+        "sc2": "Banshee",
+        "name": "Wraith",
+        "role": "Cloaked Air Attack",
+        "desc": "Stealth attack aircraft with angular faceted surfaces, radar-absorbent coating worn thin at edges exposing bare metal, twin underwing missile pods, dark matte black finish with scratches and panel replacements in slightly wrong shade, ancient energy lines glowing amber along fuselage seams, the one asset that still looks somewhat clean because stealth coating maintenance is life or death"
+      },
+      {
+        "sc2": "Battlecruiser",
+        "name": "Dreadnought",
+        "role": "Capital Ship",
+        "desc": "Massive flying warship, humanity's ultimate weapon, hull a patchwork of repairs from dozens of engagements, multiple gun turrets with mismatched barrels from different production runs, bridge tower armored with improvised plating, ancient energy drive glowing intense amber from rear thrusters \u2014 the most alien tech concentrated in one human vessel, faded flags of Earth's united nations painted along the hull"
+      },
+      {
+        "sc2": "Raven",
+        "name": "Sentinel",
+        "role": "Detector Drone",
+        "desc": "Small hovering surveillance drone, scratched housing with field-replaced rotor arms from different drone models, central sensor eye powered by ancient energy scanner glowing amber, zip-tied antenna array, the cheapest and most expendable unit \u2014 mass-produced in underground factories from whatever parts are available"
+      }
+    ]
+  },
+  "ascended": {
+    "name": "The Ascended",
+    "era": "Pre-History (Atlantis Era)",
+    "color": "#00D4FF",
+    "prefix": "dark sci-fi concept art, Aeternal faction unit, an alien extra-dimensional creature made of coalescing plasma energy phasing into this reality, Eldrazi-inspired cosmic horror meets ethereal energy being,\n\nthe creature has a RECOGNIZABLE BODY STRUCTURE \u2014 not human but clearly sentient and alive, with alien anatomy that suggests intelligence and purpose: a head-like formation with eye-like plasma nodes that glow with awareness, a torso-like central mass of dense coalescing plasma, tendril-limbs of plasma that reach and grasp with visible intent,\n\nthe form is made entirely of luminous plasma that coagulates and clumps like solar prominences, bright magenta core, white gold pale violet energy, the plasma has visible texture and thickness,\n\nfractured reality around the creature \u2014 geometric shards of broken spacetime floating nearby, dimensional rifts, the space warps around their presence,\n\nthe creature must look like something you could ANIMATE \u2014 with segments, joints of plasma, parts that could move independently,\n\nAAA concept art, ultra-detailed, sharp focus, atmospheric perspective, clear readable silhouette for RTS gameplay",
+    "negative": "realistic human, normal person, smooth skin, clothing, armor suit, robot, mechanical, cartoon, blurry, low detail, cute, chibi",
+    "style_guide": "CORE CONCEPT: Aeternal are extra-dimensional alien creatures made of coalescing plasma energy. Think Eldrazi from Magic: The Gathering meets ethereal energy beings. They are incomprehensible cosmic entities but they have FORM \u2014 alien, bizarre, impossible anatomy that is clearly ALIVE and SENTIENT.\n\nSENTIENCE CUES: Every Aeternal must show signs of intelligence and awareness:\n- Eye-like plasma nodes that glow with intent (not human eyes, more like glowing orbs or slits)\n- Purposeful posture and direction \u2014 they are LOOKING at something, REACHING for something\n- Asymmetric organic flow suggesting living movement, not static energy effects\n\nBODY STRUCTURE: Every Aeternal has:\n- A head-like formation (dense plasma knot with eye-like nodes)\n- A central mass/torso of coalescing plasma (the core)\n- Tendril-limbs of plasma that suggest arms/appendages but are alien, not human arms\n- A lower form that tapers, trails, or floats \u2014 not human legs but some form of locomotion/presence\n\nPLASMA MATERIAL: The body is made of coalescing plasma \u2014 dense bright knots at joints, thin luminous filaments between them, visible texture like solar prominences. NOT smooth glass, NOT clean light, NOT a human body with glow effects.\n\nFRACTURED REALITY: Space around each Aeternal is warped \u2014 geometric shards of broken spacetime, dimensional fractures, the sense that reality strains around their presence.\n\nANIMATABLE: Every unit must have distinct segments that could move independently \u2014 head can turn, tendrils can reach, the form can shift and flow. Not a static energy blob.\n\nRTS READABILITY: Differentiate unit roles through body shape \u2014 broad heavy formations for tanks, tall narrow for casters, low and fast for scouts. Each must have a unique silhouette readable at RTS scale.\n\nPROMPT RULES FOR CLAUDE:\n- Frame as \"alien creature\" or \"cosmic entity\" not as human or person\n- Describe specific alien anatomy: tendril-limbs, plasma nodes, floating geometric elements\n- Use verbs of living movement: reaching, grasping, coalescing, pulsing\n- Include sentience cues: awareness, intent, gaze, purposeful gesture\n- Reference art style: dark sci-fi concept art, cosmic horror, Beksinski\n- Always include fractured reality effects around the creature",
+    "team_color": {
+      "sentinel": "#FF00FF",
+      "areas": "consciousness core node, focal point of energy concentration, brightest dissolution anchor",
+      "prompt_hint": "bright vivid magenta consciousness core, magenta focal energy node at center of form \u2014 these magenta areas must be flat solid color acting as the anchor point the dissolution radiates from"
+    },
+    "units": [
+      {
+        "sc2": "Probe",
+        "name": "Spark",
+        "role": "Worker / Builder",
+        "desc": "smallest Aeternal creature, a compact alien form made of coalescing plasma with a single bright magenta eye-node, small tendril-limbs reaching outward to collect energy crystals, floating low to the ground, the simplest and most drone-like Aeternal \u2014 clearly alive but minimal, a small sentient plasma creature with purpose"
+      },
+      {
+        "sc2": "Zealot",
+        "name": "Warbringer",
+        "role": "Melee Infantry",
+        "desc": "aggressive Aeternal creature, dense coalescing plasma forming a powerful alien body with a fierce head-formation bearing multiple glowing eye-nodes, broad plasma tendrils extending outward as weapon-limbs crackling with blade-like energy arcs, the torso is a churning mass of bright plasma around a magenta core, lower form trails into plasma tendrils that propel it forward, clearly hostile and combat-ready, alien warrior anatomy"
+      },
+      {
+        "sc2": "Stalker",
+        "name": "Phasewalker",
+        "role": "Ranged / Blink",
+        "desc": "four-limbed Aeternal stalker creature, an alien form low to the ground on four plasma tendril-legs, elongated body with a forward-facing head-node bearing predatory eye-slits, a focused plasma beam weapon extending from its leading appendage, the form phases and flickers between visible and translucent, fast and predatory alien anatomy"
+      },
+      {
+        "sc2": "Sentry",
+        "name": "Aegis",
+        "role": "Shield Support",
+        "desc": "small floating Aeternal shield creature, compact alien body with a distinct front-facing head bearing a single large glowing eye-node, two short arm-like plasma appendages held outward projecting shield barriers, a hovering rounded body trailing plasma energy downward, clearly a small sentient creature that moves and acts with purpose, concentric energy rings orbit around it like a personal force field, reads as a support unit on a battlefield not just an energy effect, has a clear front and back so you know which way its facing"
+      },
+      {
+        "sc2": "High Templar",
+        "name": "Archweaver",
+        "role": "Spellcaster",
+        "desc": "tall elegant Aeternal creature, the most imposing infantry form, elongated alien body with a luminous head-formation at the apex bearing ancient eye-nodes, long graceful plasma tendrils extending outward in casting gestures, plasma cascades downward from the central mass like flowing robes of energy, immense power and calm alien intelligence radiating from its form"
+      },
+      {
+        "sc2": "Dark Templar",
+        "name": "Voidshade",
+        "role": "Stealth Assassin",
+        "desc": "stealthy Aeternal creature, thin predatory alien form that flickers between visible and nearly invisible, minimal plasma presence with dim eye-nodes barely glowing, a single concentrated plasma tendril extends as a blade weapon, the dimmest and most elusive Aeternal \u2014 you sense its presence before you see it"
+      },
+      {
+        "sc2": "Immortal",
+        "name": "Bastion",
+        "role": "Heavy Anti-Armor",
+        "desc": "heaviest Aeternal creature, massive dense alien form of coagulated plasma so thick it appears nearly solid, multiple bright eye-nodes set deep in the plasma mass, heavy weapon-tendrils of concentrated energy extend forward, the broadest and most imposing Aeternal silhouette, immovable cosmic presence"
+      },
+      {
+        "sc2": "Colossus",
+        "name": "Obelisk",
+        "role": "Siege Walker",
+        "desc": "towering Aeternal creature, extremely tall elongated alien form stretching vertically, a small head-node at the apex with piercing eye-slits, the body is a tall column of coalescing plasma, four thin tendril-legs extend downward barely touching ground, thermal lance-like plasma beams project from upper tendrils, alien and imposing height"
+      },
+      {
+        "sc2": "Observer",
+        "name": "Oracle Eye",
+        "role": "Detector Scout",
+        "desc": "tiniest Aeternal creature, barely more than a floating plasma eye-node with orbiting energy fragments, a single glowing sensor-like awareness orb trailing thin plasma filaments, nearly invisible, the scout and detector of the faction"
+      },
+      {
+        "sc2": "Warp Prism",
+        "name": "Nexus Shard",
+        "role": "Transport",
+        "desc": "transport Aeternal creature, a large geometric plasma formation held together by multiple awareness nodes, a diamond-shaped living vessel of structured plasma, faint smaller Aeternal presences visible within being carried, the plasma boundaries can open to deploy contents"
+      },
+      {
+        "sc2": "Phoenix",
+        "name": "Starweaver",
+        "role": "Light Air Fighter",
+        "desc": "fast aerial Aeternal creature, a sleek alien form built for speed, swept plasma tendrils trailing behind like wings, a sharp leading head-node with focused eye-slits, the whole form is aerodynamic plasma shaped by velocity, energy wake dissipating behind"
+      },
+      {
+        "sc2": "Void Ray",
+        "name": "Prism Lance",
+        "role": "Beam Air Unit",
+        "desc": "beam weapon Aeternal creature, an elongated alien form compressed into a directional weapon shape, a bright focal eye-node at the front concentrating immense energy into a forward beam, the body stretches behind as a living cannon of focused plasma"
+      },
+      {
+        "sc2": "Carrier",
+        "name": "Constellation",
+        "role": "Capital Ship",
+        "desc": "the largest Aeternal manifestation, a massive stabilized rift in dimensional space \u2014 a vertical oval tear in reality held open by multiple Aeternal awareness nodes working in concert around its edges, through the rift another dimension is visible, reality fractured and shattered around it, energy pouring through, this is a doorway not a creature"
+      }
+    ]
+  },
+  "chronarch": {
+    "name": "The Chronarch Imperium",
+    "era": "Far Future (3000+ CE)",
+    "color": "#8B00FF",
+    "prefix": "Chronarch Imperium, cohesive RTS faction, post-human civilization that KNOWS the ancient energy is connected to living beings (the Aeternal) and aggressively harvests it anyway, they consume this energy recklessly to fuel their machinery and extend their existence, energy is exploited not respected,\n\nfunctional military design, form follows purpose, no decorative elements without function, layered construction, exposed systems, cables and conduits as structural components,\n\nenergy cores embedded as critical systems, glowing runic circuits integrated into machinery, energy used aggressively \u2014 overcharged systems, excess energy bleeding from vents, wasteful and powerful,\n\nfor infantry units: visible hints of trapped humanity \u2014 pale skin through cracked armor, a human eye behind a visor, preserved organs in fluid pods, veins where cables meet flesh, NOT fully robotic NOT skeleton NOT purely mechanical, the human is still in there,\n\nworn industrial materials, heavy machinery, realistic metal, scratches, heat wear, no clean or sleek surfaces,\n\nclear silhouette, strong shape language, role-defined design, RTS readability, consistent faction aesthetic,\n\ncinematic composition, dramatic lighting, volumetric fog, battlefield atmosphere, muted metallic palette with controlled energy glow (teal, amber, violet),\n\nAAA concept art, ultra-detailed, sharp focus",
+    "negative": "clean sci-fi, sleek surfaces, plastic materials, cartoon, anime, low detail, generic cyberpunk, random glowing lines, fantasy armor, medieval, bright saturated colors, unrealistic proportions, smooth surfaces, blurry, low quality, cropped, text, watermark, multiple characters, busy background, gradient background, extra limbs beyond design, deformed, cut off, cute",
+    "style_guide": "Futuristic biomechanical RTS faction, post-human civilization that discovered the ancient energy is the life force of the Aeternal and chose to exploit it ruthlessly \u2014 they harvest it aggressively to power their machinery and preserve their failing biology, every unit is overcharged with stolen energy, systems running hot, excess energy bleeding from vents and cracks, the moral darkness of the faction shows in the reckless overconsumption visible in every design. Dystopian sci-fi aesthetic, intricate fusion of organic design language and high-tech machinery, fragile humanity preserved within armored systems (for infantry: minimal exposed organic tissue / core containment), (for vehicles: fully mechanical but designed with bio-inspired structures), ancient mystical energy integrated as glowing runic circuits and power cores, ethereal energy veins flowing through armor plating, hyper-detailed, layered mechanical complexity, functional military design, cinematic composition, dramatic lighting, volumetric fog, battlefield ruins, muted metallic palette with contrasting glowing energy (teal, amber, violet), high realism, sharp focus, concept art, AAA game quality.\ncategory rules:\n1. HUMANITY STILL VISIBLE (infantry units \u2014 critical rule):\n\nthese are post-humans NOT robots NOT skeletons \u2014 there must be visible hints of preserved human biology: a patch of pale skin visible through cracked armor, organic tissue behind transparent plating, a human eye visible behind a visor, preserved organs in fluid-filled containment pods mounted on the chassis, veins and arteries visible where cables meet flesh, a human jawline beneath a mechanical faceplate. The horror is that humanity is STILL THERE trapped inside the machine, not that humanity is gone\n\n2. Vehicles version (clean, no organic):\n\nbiomechanical-inspired vehicle architecture, ribbed armor plating, exoskeletal frame design, no organic matter, energy conduits resembling circulatory systems, ancient energy reactor embedded in chassis\n\n3. More ancient/mystical emphasis:\n\nalien runes etched into armor, floating sigils, energy behaving like ritual magic rather than electricity, relic-like power sources integrated into modern war machines\n\n4. RTS readability (important if you're serious about this):\n\nclear unit silhouettes, faction-consistent design language, readable scale hierarchy, battlefield role implied by shape and weapon systems",
+    "team_color": {
+      "sentinel": "#FF00FF",
+      "areas": "pauldron accent plates, reactor viewport rim, weapon energy housing, vehicle hull stripe",
+      "prompt_hint": "bright vivid magenta pauldron accent plates, magenta reactor viewport rim, magenta weapon energy housing, and magenta vehicle hull accent stripes \u2014 these magenta areas must be flat solid color with no texture or shading"
+    },
+    "units": [
+      {
+        "sc2": "Drone",
+        "name": "Harvester",
+        "role": "Worker / Builder",
+        "desc": "Small autonomous resource drone, compact biomechanical chassis on tracked base, front-mounted laser tractor beam emitter that levitates and draws resource capsules from extractors \u2014 capsules float toward the unit suspended in a beam of violet energy, rear containment bay holds 2-3 levitating capsules in tractor beam suspension, small defensive energy pulse turret on top for last-ditch self-defense, ribbed hull plating with conduits like circulatory system, ancient energy runes along hull, worn industrial metal with heat scoring, smallest unit in the faction"
+      },
+      {
+        "sc2": "Zergling",
+        "name": "Ripper",
+        "role": "Melee Swarm",
+        "desc": "Small agile post-human in stripped-down mechanical exoskeleton, minimal armor exposing life-support harness around fragile torso core, twin retractable arm-mounted blades on mechanical wrist joints, legs augmented with pneumatic sprint actuators, ancient energy veins pulsing violet along spine brace, hunched predatory stance, expendable mass-produced look"
+      },
+      {
+        "sc2": "Baneling",
+        "name": "Blight Drone",
+        "role": "Suicide Bomb",
+        "desc": "Unmanned bipedal bomb carrier, ribbed spherical containment vessel mounted on small mechanical walker legs, transparent armored viewport showing volatile ancient energy fluid churning inside, runic detonation sigils across hull, exposed cables and pressure valves, crude welded construction, disposable design"
+      },
+      {
+        "sc2": "Roach",
+        "name": "Carapacian",
+        "role": "Armored Ranged",
+        "desc": "Heavily armored post-human soldier in bulky layered exosuit, thick ribbed armor plating with exoskeletal frame, shoulder-mounted acid projector cannon connected by conduit tubing to back-mounted reactor, preserved biological core behind reinforced chest plate with faint glow, ancient energy runes across pauldrons, slow and tank-like stance"
+      },
+      {
+        "sc2": "Hydralisk",
+        "name": "Spineweaver",
+        "role": "Core Ranged",
+        "desc": "Tall upright post-human in elongated mechanical combat frame, torso encased in ribcage-like exoskeleton with visible organ containment, spine-mounted projectile launcher array extending above shoulders, cables and conduits running from back reactor to arm-mounted secondary weapon, ancient energy circuits glowing along the mechanical spine, alert firing stance"
+      },
+      {
+        "sc2": "Infestor",
+        "name": "Neurovore",
+        "role": "Spellcaster",
+        "desc": "Post-human psyker in heavy life-support chassis, massively augmented cranium exposed under transparent dome housing enhanced brain tissue, neural interface cables trailing from skull to backpack power unit, anti-grav hover platform replacing legs, ancient energy sigils floating around hands, ethereal violet energy arcing between fingertips, hunched and fragile frame supported entirely by machinery"
+      },
+      {
+        "sc2": "Mutalisk",
+        "name": "Shriekwing",
+        "role": "Flying Harasser",
+        "desc": "Single-pilot attack craft with bio-inspired swept wing design, ribbed fuselage resembling skeletal thorax, twin engine nacelles on wing struts, nose-mounted energy lance weapon, cockpit canopy resembling an eye socket, ancient energy reactor trailing violet exhaust, exposed conduit lines along wings, worn metal paneling with heat scoring"
+      },
+      {
+        "sc2": "Corruptor",
+        "name": "Nullifier",
+        "role": "Anti-Air",
+        "desc": "Heavy anti-air gunship with broad flat profile inspired by a ribcage, ventral missile racks and targeting arrays, dorsal sensor spine, twin ancient energy disruptor cannons, no organic components, exoskeletal airframe with exposed structural members, energy conduits running along hull like circulatory system, matte dark metal with violet energy glow from reactor vents"
+      },
+      {
+        "sc2": "Brood Lord",
+        "name": "Genesis Leviathan",
+        "role": "Siege Air",
+        "desc": "Massive siege bomber with bio-inspired hull architecture, broad wings with ribbed membrane-like paneling, ventral deployment bay releasing autonomous drone munitions, central ancient energy reactor visible through armored viewport, runic sigils across bomb bay doors, heavy layered armor plating, command bridge nestled in skull-like forward section, trailing energy contrails"
+      },
+      {
+        "sc2": "Overlord",
+        "name": "Overseer Barge",
+        "role": "Supply Transport",
+        "desc": "Large slow transport vessel with bulbous pressurized cargo hull, anti-grav repulsor array underneath, trailing cable harnesses for troop deployment, sensor mast extending from top, ancient energy field generator maintaining lift, exposed structural framework and conduit bundles, functional industrial transport design, no weapons, dull worn hull plating"
+      },
+      {
+        "sc2": "Queen",
+        "name": "Matriarch",
+        "role": "Base Defense",
+        "desc": "Large post-human command unit in towering multi-limbed exosuit, four mechanical arms each with different tool or weapon, lower body a tracked mobility platform, upper torso housing preserved human form behind armored glass, neural crown interface linking to base defense systems, ancient energy conduits channeling power from ground installations, imposing stationary command presence"
+      },
+      {
+        "sc2": "Ultralisk",
+        "name": "Apex Behemoth",
+        "role": "Heavy Melee",
+        "desc": "Enormous quadrupedal war machine with bio-inspired exoskeletal frame, massive forward-mounted siege blades on hydraulic arms, layered reactive armor plating resembling fused bone and metal, central ancient energy reactor glowing through chest vents, reinforced leg pistons, cockpit buried deep in armored torso, trailing exhaust and energy vapor, battlefield-dominating silhouette"
+      }
+    ]
+  }
+}

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RIFT Pipeline v2</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0c0c10;--bg2:#141419;--bg3:#1c1c24;--brd:#2a2a35;--t:#e8e8ec;--t2:#9898a8;--t3:#5c5c6c;--amber:#d4a017;--cyan:#00d4ff;--violet:#8b00ff;--green:#27ae60;--red:#e24b4a;--f:'DM Sans',sans-serif;--m:'JetBrains Mono',monospace}
+body{font-family:var(--f);background:var(--bg);color:var(--t);min-height:100vh}
+button{font-family:var(--f);cursor:pointer;border:1px solid var(--brd);background:var(--bg3);color:var(--t);padding:8px 16px;border-radius:6px;font-size:13px;transition:all .15s}
+button:hover{background:#25252f;border-color:#3a3a48}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.p{background:rgba(0,212,255,.12);border-color:rgba(0,212,255,.3);color:var(--cyan)}
+button.p:hover{background:rgba(0,212,255,.2)}
+button.s{background:rgba(39,174,96,.12);border-color:rgba(39,174,96,.3);color:var(--green)}
+button.d{background:rgba(226,75,74,.1);border-color:rgba(226,75,74,.25);color:var(--red)}
+button.batch{background:rgba(139,0,255,.12);border-color:rgba(139,0,255,.3);color:var(--violet)}
+input,textarea,select{font-family:var(--m);background:var(--bg2);border:1px solid var(--brd);color:var(--t);padding:8px 12px;border-radius:6px;font-size:13px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+.sb{background:var(--bg2);border-right:1px solid var(--brd);display:flex;flex-direction:column;overflow:hidden}
+.sb-h{padding:20px;border-bottom:1px solid var(--brd)}
+.sb-h h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sb-h p{font-size:12px;color:var(--t2);margin-top:4px}
+.ftabs{display:flex;border-bottom:1px solid var(--brd)}
+.ftab{flex:1;padding:10px 6px;font-size:11px;font-weight:500;text-align:center;border:none;border-radius:0;background:transparent;color:var(--t3);border-bottom:2px solid transparent}
+.ftab:hover{color:var(--t2);background:var(--bg3)}
+.ftab.a{color:var(--t)}
+.ulist{flex:1;overflow-y:auto;padding:8px}
+.ui{padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;display:flex;align-items:center;gap:10px;transition:all .15s}
+.ui:hover{background:var(--bg3)}
+.ui.a{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15)}
+.un{font-family:var(--m);font-size:11px;color:var(--t3);min-width:22px}
+.uinf{flex:1;min-width:0}
+.uname{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urole{font-size:11px;color:var(--t3)}
+.dots{display:flex;gap:3px}
+.dot{width:7px;height:7px;border-radius:2px;background:var(--brd);transition:background .3s}
+.dot.ok{background:var(--green)}.dot.go{background:var(--cyan);animation:pu 1.5s infinite}.dot.err{background:var(--red)}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.main{overflow-y:auto;padding:32px 40px}
+.cfg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.cfg2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.cf{display:flex;flex-direction:column;gap:4px}
+.cf label{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+.cf input,.cf select{font-size:12px;padding:6px 10px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--bg2);border-radius:10px;padding:16px}
+.stat-l{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+.stat-v{font-size:28px;font-weight:700;margin-top:4px}
+.batch-bar{background:var(--bg2);border:1px solid var(--brd);border-radius:10px;padding:16px;margin-bottom:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.batch-bar h3{font-size:14px;font-weight:500;margin-right:auto}
+.det{max-width:860px}
+.det-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.det-title{font-size:24px;font-weight:700}
+.det-meta{font-size:13px;color:var(--t2);margin-top:4px}
+.badge{font-size:11px;padding:4px 12px;border-radius:20px;font-weight:500}
+.pbar{display:flex;gap:2px;margin-bottom:24px}
+.pstg{flex:1;text-align:center;padding:12px 8px;border-radius:8px}
+.pstg .ic{font-size:18px;margin-bottom:4px}
+.pstg .lb{font-size:11px;color:var(--t3)}
+.pstg.ok{background:rgba(39,174,96,.08)}.pstg.ok .lb{color:var(--green)}
+.pstg.go{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15)}.pstg.go .lb{color:var(--cyan)}
+.pstg.err{background:rgba(226,75,74,.06)}.pstg.err .lb{color:var(--red)}
+.pcon{width:24px;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:14px}
+.sec{margin-bottom:28px}.sec-t{font-size:12px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.pbox{background:var(--bg2);border:1px solid var(--brd);border-radius:8px;padding:14px;font-family:var(--m);font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow-y:auto}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ccard{border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer;position:relative;aspect-ratio:1;background:var(--bg3);display:flex;flex-direction:column}
+.ccard:hover{border-color:var(--brd)}.ccard.sel{border-color:var(--cyan)}
+.ccard img{width:100%;flex:1;object-fit:cover}
+.cscore{font-size:10px;padding:4px 6px;background:var(--bg);text-align:center;font-family:var(--m)}
+.cscore.hi{color:var(--green)}.cscore.mid{color:var(--amber)}.cscore.lo{color:var(--red)}
+.cdel{position:absolute;top:4px;right:4px;width:24px;height:24px;background:rgba(0,0,0,0.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;opacity:0;transition:opacity .15s;color:var(--red)}.ccard:hover .cdel{opacity:1}.cdel:hover{background:rgba(255,0,0,0.3)}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sbadge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500}
+.sbadge.w{background:rgba(0,212,255,.1);color:var(--cyan)}
+.sbadge.r{background:rgba(212,160,23,.1);color:var(--amber)}
+.sbadge.e{background:rgba(226,75,74,.1);color:var(--red)}
+.sbadge.c{background:rgba(39,174,96,.1);color:var(--green)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.erbox{background:rgba(226,75,74,.08);border:1px solid rgba(226,75,74,.2);border-radius:8px;padding:12px;font-size:13px;color:var(--red);margin-top:12px}
+.empty{text-align:center;padding:80px 20px;color:var(--t3)}.empty h2{font-size:18px;font-weight:500;margin-bottom:8px;color:var(--t2)}
+.upz{border:2px dashed var(--brd);border-radius:8px;padding:20px;text-align:center;cursor:pointer;margin-top:12px}.upz:hover{border-color:var(--cyan)}
+.upz input{display:none}
+.hist{max-height:150px;overflow-y:auto;font-size:12px;color:var(--t3);line-height:1.8}
+.hist span{color:var(--t2);font-family:var(--m);margin-right:8px}
+.logbox{background:var(--bg2);border:1px solid var(--brd);border-radius:8px;padding:12px;font-family:var(--m);font-size:11px;max-height:200px;overflow-y:auto;line-height:1.8;color:var(--t3);margin-top:12px}
+.prog-wrap{background:var(--bg2);border:1px solid var(--brd);border-radius:10px;padding:16px;margin-bottom:8px}
+.prog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prog-label{font-size:13px;color:var(--t2);display:flex;align-items:center;gap:8px}
+.prog-stats{font-family:var(--m);font-size:11px;color:var(--t3)}
+.prog-bar-bg{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.prog-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),rgba(0,212,255,.6));transition:width .3s ease}
+.prog-images{display:flex;gap:6px;margin-top:10px}
+.prog-img-slot{width:48px;height:48px;border-radius:6px;border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--t3);background:var(--bg)}
+.prog-img-slot.done{border-color:var(--green);color:var(--green)}
+.prog-img-slot.active{border-color:var(--cyan);color:var(--cyan);animation:pu 1.5s infinite}
+.prog-node{font-family:var(--m);font-size:11px;color:var(--t3)}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sb">
+  <div class="sb-h"><h1>RIFT</h1><p>Pipeline Manager v2</p></div>
+  <div class="ftabs" id="ftabs"></div>
+  <div class="ulist" id="ulist"></div>
+</div>
+<div class="main" id="main">
+  <div id="cfgSec"></div>
+  <div id="artSec"></div>
+  <div id="statSec"></div>
+  <div id="batchSec"></div>
+  <div id="detSec"></div>
+  <div id="logSec"></div>
+</div>
+</div>
+<script>
+const ST=['prompt','concept','3d_model','rigging','export'],SL={prompt:'Prompt',concept:'Concept Art','3d_model':'3D Model',rigging:'Rig & Optimize',export:'Export'},SI={prompt:'\u270E',concept:'\uD83D\uDDBC','3d_model':'\u2B21',rigging:'\u2699',export:'\u2193'};
+let F={},S={units:{},config:{}},af='resistance',su=null,pt=null;
+
+async function api(p,o={}){const r=await fetch('/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json'},...(o.body?{body:JSON.stringify(o.body)}:{})});return r.json()}
+
+let comfyPollId=null;
+async function init(){F=await api('/factions');S=await api('/state');rft();rcfg();rart();rsb();rst();rbt();rd();rl();pt=setInterval(async()=>{S=await api('/state');rsb();rst();rbt();if(su){await loadDiskImgs();const pe=document.getElementById('pe');const mv=document.querySelector('model-viewer');const us=gus(af,su.name);const stageChanged=window._lastStage!==us.stage||window._lastStatus!==us.status;window._lastStage=us.stage;window._lastStatus=us.status;if((!pe||pe!==document.activeElement)&&(!mv||stageChanged))rd()}rl();pollComfyProgress();pollMeshyProgress()},3000)}
+
+async function pollComfyProgress(){
+    if(!su)return;
+    const us=gus(af,su.name);
+    if(us.stage!=='concept'||us.status!=='working')return;
+    try{
+        const p=await api(`/comfyui-progress/${af}/${su.name}`);
+        const el=document.getElementById('comfyProgress');
+        if(!el||!p||p.status==='idle')return;
+        const pct=p.total_steps>0?Math.round((p.step/p.total_steps)*100):0;
+        const stepFrac=p.total_steps>0?p.step/p.total_steps:0;
+        const overallPct=p.total_images>0?Math.round(((p.completed_images+stepFrac)/p.total_images)*100):0;
+        let statusText='Connecting...';
+        if(p.status==='submitting')statusText=`Submitting image ${p.current_image}/${p.total_images}...`;
+        else if(p.status==='queued')statusText=`Image ${p.current_image}/${p.total_images} queued...`;
+        else if(p.status==='generating')statusText=`Generating image ${p.current_image}/${p.total_images}`;
+        else if(p.status==='reconnecting')statusText=`Reconnecting to ComfyUI...`;
+        else if(p.status==='error')statusText='Error — check logs';
+        else if(p.status==='done')statusText='Complete!';
+
+        // ETA calculation
+        const now=Date.now()/1000;
+        const imgTimes=p.image_times||[];
+        const imgStart=p.image_started_at||0;
+        const totalStart=p.started_at||0;
+        let etaText='';
+        if(p.status==='generating'&&imgStart>0){
+            const elapsed=now-imgStart;
+            let etaSec=0;
+            if(stepFrac>0.05){
+                // estimate remaining time for current image from step progress
+                const curImgEta=(elapsed/stepFrac)-elapsed;
+                const remaining=p.total_images-p.completed_images-1;
+                // avg time per completed image, or estimate from current
+                const avgImg=imgTimes.length>0?imgTimes.reduce((a,b)=>a+b,0)/imgTimes.length:(elapsed/stepFrac);
+                etaSec=curImgEta+(remaining*avgImg);
+            } else if(imgTimes.length>0){
+                const avgImg=imgTimes.reduce((a,b)=>a+b,0)/imgTimes.length;
+                const remaining=p.total_images-p.completed_images;
+                etaSec=remaining*avgImg;
+            }
+            if(etaSec>0){
+                const m=Math.floor(etaSec/60),s=Math.floor(etaSec%60);
+                etaText=m>0?`~${m}m ${s}s remaining`:`~${s}s remaining`;
+            }
+        } else if((p.status==='queued'||p.status==='submitting')&&imgTimes.length>0){
+            const avgImg=imgTimes.reduce((a,b)=>a+b,0)/imgTimes.length;
+            const remaining=p.total_images-p.completed_images;
+            const etaSec=remaining*avgImg;
+            const m=Math.floor(etaSec/60),s=Math.floor(etaSec%60);
+            etaText=m>0?`~${m}m ${s}s remaining`:`~${s}s remaining`;
+        }
+        // Elapsed for current image
+        let elapsedText='';
+        if(imgStart>0&&p.status==='generating'){
+            const el2=now-imgStart;
+            const m=Math.floor(el2/60),s=Math.floor(el2%60);
+            elapsedText=m>0?`${m}m ${s}s`:`${s}s`;
+        }
+        // Per-image completion times
+        let imgTimesText='';
+        if(imgTimes.length>0){
+            const avg=imgTimes.reduce((a,b)=>a+b,0)/imgTimes.length;
+            imgTimesText=`avg ${Math.round(avg)}s/image`;
+        }
+
+        let imgSlots='';
+        for(let i=1;i<=p.total_images;i++){
+            const done=i<p.current_image||(i===p.current_image&&p.step>=p.total_steps);
+            const active=!done&&i===p.current_image;
+            const cls=done?'done':active?'active':'';
+            let icon=String(i);
+            if(done){
+                const t=imgTimes[i-1];
+                icon=t?`${Math.round(t)}s`:'✓';
+            } else if(active){
+                icon=`${pct}%`;
+            }
+            imgSlots+=`<div class="prog-img-slot ${cls}">${icon}</div>`;
+        }
+
+        let thumbs='';
+        const cf=p.completed_files||[];
+        if(cf.length){
+            thumbs=`<div class="prog-thumbs" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${cf.map(f=>`<img src="/concepts/${f}" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:2px solid var(--brd)">`).join('')}</div>`;
+        }
+
+        el.innerHTML=`<div class="prog-wrap">
+            <div class="prog-header">
+                <div class="prog-label"><span class="spin"></span> ${statusText}</div>
+                <div class="prog-stats">${p.status==='generating'?`Step ${p.step}/${p.total_steps}`:''} ${p.completed_images}/${p.total_images} images${imgTimesText?' — '+imgTimesText:''}</div>
+            </div>
+            <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:${overallPct}%"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+                <div class="prog-images" style="margin-top:0">${imgSlots}</div>
+                <div style="font-size:12px;color:var(--t2);white-space:nowrap">${elapsedText?`${elapsedText} elapsed`:''}</div>
+            </div>
+            ${etaText?`<div style="margin-top:6px;font-size:13px;color:var(--cyan);font-weight:500">${etaText}</div>`:''}
+            ${p.node?`<div class="prog-node" style="margin-top:6px">${p.node}</div>`:''}
+            ${thumbs}
+        </div>`;
+    }catch(e){}
+}
+
+async function pollMeshyProgress(){
+    if(!su)return;
+    const us=gus(af,su.name);
+    if(us.stage!=='3d_model'||us.status!=='working')return;
+    try{
+        const p=await api(`/comfyui-progress/${af}/${su.name}`);
+        const el=document.getElementById('meshyProgress');
+        if(!el||!p||p.provider!=='meshy')return;
+        const now=Date.now()/1000;
+        const elapsed=p.started_at>0?now-p.started_at:0;
+        const em=Math.floor(elapsed/60),es=Math.floor(elapsed%60);
+        const elapsedText=em>0?`${em}m ${es}s`:`${es}s`;
+        let etaText='';
+        if(p.progress>5){
+            const etaSec=(elapsed/p.progress)*(100-p.progress);
+            const m=Math.floor(etaSec/60),s=Math.floor(etaSec%60);
+            etaText=m>0?`~${m}m ${s}s remaining`:`~${s}s remaining`;
+        }
+        el.innerHTML=`<div class="prog-wrap">
+            <div class="prog-header">
+                <div class="prog-label"><span class="spin"></span> Generating 3D model via Meshy</div>
+                <div class="prog-stats">${p.stage||'processing'} — ${elapsedText} elapsed</div>
+            </div>
+            <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:${p.progress||0}%"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px">
+                <div style="font-size:12px;color:var(--t2)">${p.progress||0}%</div>
+                ${etaText?`<div style="font-size:12px;color:var(--cyan)">${etaText}</div>`:''}
+            </div>
+        </div>`;
+    }catch(e){}
+}
+
+function gus(fk,un){return S.units?.[`${fk}:${un}`]||{stage:'prompt',status:'idle',prompt:'',refined_prompt:'',concept_images:[],selected_concept:'',quality_scores:{},error:'',history:[]}}
+
+function rft(){const e=document.getElementById('ftabs');e.innerHTML=Object.entries(F).map(([k,f])=>{const c={resistance:'var(--amber)',ascended:'var(--cyan)',chronarch:'var(--violet)'};return`<div class="ftab ${k===af?'a':''}" onclick="sf('${k}')" style="${k===af?`border-bottom-color:${c[k]};color:${c[k]}`:''}">${f.name.replace('The ','')}</div>`}).join('')}
+
+function sf(k){af=k;su=null;rft();rart();rsb();rbt();rd()}
+
+function rcfg(){const c=S.config||{};document.getElementById('cfgSec').innerHTML=`<details style="margin-bottom:20px"><summary style="cursor:pointer;font-size:13px;color:var(--t2);margin-bottom:12px">API & Tool Configuration</summary>
+<div class="cfg"><div class="cf"><label>Claude API Key</label><input type="password" value="${c.claude_key||''}" onchange="sc('claude_key',this.value)" placeholder="sk-ant-..."></div>
+<div class="cf"><label>Meshy API Key</label><input type="password" value="${c.meshy_key||''}" onchange="sc('meshy_key',this.value)" placeholder="msy_..."></div>
+<div class="cf"><label>ComfyUI URL</label><input value="${c.comfyui_url||'http://127.0.0.1:8188'}" onchange="sc('comfyui_url',this.value)"></div></div>
+<div class="cfg2"><div class="cf"><label>Blender Path</label><input value="${c.blender_path||'blender'}" onchange="sc('blender_path',this.value)" placeholder="/usr/bin/blender"></div>
+<div class="cf"><label>Quality Threshold (1-10)</label><input type="number" min="1" max="10" value="${c.auto_quality_threshold||7}" onchange="sc('auto_quality_threshold',parseInt(this.value))"></div>
+<div class="cf"><label>Batch Parallel</label><input type="number" min="1" max="4" value="${c.batch_parallel||2}" onchange="sc('batch_parallel',parseInt(this.value))"></div></div>
+<div style="margin-top:12px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">IMAGE GENERATION BACKEND</div>
+<div class="cfg"><div class="cf"><label>Backend</label><select onchange="sc('image_backend',this.value)" style="font-size:12px;padding:6px 10px"><option value="comfyui" ${(c.image_backend||'comfyui')==='comfyui'?'selected':''}>ComfyUI (local)</option><option value="bfl" ${c.image_backend==='bfl'?'selected':''}>Black Forest Labs API (cloud)</option></select></div>
+<div class="cf"><label>BFL API Key</label><input type="password" value="${c.bfl_key||''}" onchange="sc('bfl_key',this.value)" placeholder="bfl_..."></div>
+<div class="cf"><label>BFL Model</label><select onchange="sc('bfl_model',this.value)" style="font-size:12px;padding:6px 10px"><option value="flux-dev" ${(c.bfl_model||'flux-dev')==='flux-dev'?'selected':''}>flux-dev (~$0.04)</option><option value="flux-pro-1.1" ${c.bfl_model==='flux-pro-1.1'?'selected':''}>flux-pro 1.1 (~$0.05)</option><option value="flux-pro-1.1-ultra" ${c.bfl_model==='flux-pro-1.1-ultra'?'selected':''}>flux-pro 1.1 ultra (~$0.07)</option></select></div></div>
+<div style="margin-top:12px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">COMFYUI FLUX CONFIG</div>
+<div class="cfg"><div class="cf"><label>UNET Model</label><input value="${c.flux_unet||'flux1-dev.safetensors'}" onchange="sc('flux_unet',this.value)"></div>
+<div class="cf"><label>CLIP L</label><input value="${c.flux_clip1||'clip_l.safetensors'}" onchange="sc('flux_clip1',this.value)"></div>
+<div class="cf"><label>T5XXL</label><input value="${c.flux_clip2||'t5xxl_fp8_e4m3fn.safetensors'}" onchange="sc('flux_clip2',this.value)"></div></div>
+<div class="cfg2"><div class="cf"><label>VAE</label><input value="${c.flux_vae||'ae.safetensors'}" onchange="sc('flux_vae',this.value)"></div>
+<div class="cf"><label>Steps</label><input type="number" min="1" max="50" value="${c.flux_steps||20}" onchange="sc('flux_steps',parseInt(this.value))"></div>
+<div class="cf"><label>Guidance</label><input type="number" min="1" max="10" step="0.5" value="${c.flux_guidance||3.5}" onchange="sc('flux_guidance',parseFloat(this.value))"></div></div>
+<div class="cfg2"><div class="cf"><label>Weight Dtype</label><select value="${c.flux_weight_dtype||'fp16'}" onchange="sc('flux_weight_dtype',this.value)" style="font-size:12px;padding:6px 10px"><option value="default" ${(c.flux_weight_dtype||'default')==='default'?'selected':''}>default (use model native dtype)</option><option value="fp16" ${c.flux_weight_dtype==='fp16'?'selected':''}>fp16</option><option value="fp8_e4m3fn" ${c.flux_weight_dtype==='fp8_e4m3fn'?'selected':''}>fp8_e4m3fn</option><option value="fp8_e4m3fn_fast" ${c.flux_weight_dtype==='fp8_e4m3fn_fast'?'selected':''}>fp8_e4m3fn_fast</option><option value="fp8_e5m2" ${c.flux_weight_dtype==='fp8_e5m2'?'selected':''}>fp8_e5m2</option></select></div></div></details>`}
+
+async function sc(k,v){await api('/config',{method:'POST',body:{[k]:v}});S=await api('/state')}
+
+function rart(){const f=F[af];if(!f)return;const tc=f.team_color||{};document.getElementById('artSec').innerHTML=`<details style="margin-bottom:20px"><summary style="cursor:pointer;font-size:13px;color:var(--t2);margin-bottom:12px">Faction Art Direction — ${f.name}</summary>
+<div class="cfg"><div class="cf" style="grid-column:1/-1"><label>Style Guide</label><textarea id="sg_edit" rows="4" style="font-size:12px">${f.style_guide||''}</textarea></div></div>
+<div class="cfg"><div class="cf" style="grid-column:1/-1"><label>Prompt Prefix</label><textarea id="sg_prefix" rows="2" style="font-size:12px">${f.prefix||''}</textarea></div></div>
+<div class="cfg"><div class="cf" style="grid-column:1/-1"><label>Negative Prompt</label><textarea id="sg_neg" rows="2" style="font-size:12px">${f.negative||''}</textarea></div></div>
+<div style="margin-top:12px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">TEAM COLOR</div>
+<div class="cfg"><div class="cf"><label>Sentinel Color</label><div style="display:flex;gap:8px;align-items:center"><input id="sg_tc_hex" value="${tc.sentinel||'#FF00FF'}" style="width:120px" maxlength="7"><div style="width:24px;height:24px;border-radius:4px;background:${tc.sentinel||'#FF00FF'};border:1px solid var(--brd)"></div></div></div>
+<div class="cf" style="grid-column:2/-1"><label>Team Color Areas</label><input id="sg_tc_areas" value="${tc.areas||''}"></div></div>
+<div class="cfg"><div class="cf" style="grid-column:1/-1"><label>Team Color Prompt Hint</label><textarea id="sg_tc_hint" rows="2" style="font-size:12px">${tc.prompt_hint||''}</textarea></div></div>
+<div class="acts" style="margin-top:8px"><button class="s" onclick="saveArt()">Save Art Direction</button></div>
+<div style="margin-top:16px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">UNIT DESCRIPTIONS</div>
+${f.units.map((u,i)=>`<div style="margin-bottom:8px"><label style="font-size:12px;color:var(--t2);margin-bottom:2px;display:block">${u.name} <span style="color:var(--t3)">(${u.role})</span></label><textarea class="udesc" data-idx="${i}" rows="2" style="font-size:12px">${u.desc||''}</textarea></div>`).join('')}
+<div class="acts" style="margin-top:8px"><button class="s" onclick="saveUnits()">Save Unit Descriptions</button></div></details>`}
+
+async function saveArt(){const body={};const sg=document.getElementById('sg_edit');if(sg)body.style_guide=sg.value;
+const pfx=document.getElementById('sg_prefix');if(pfx)body.prefix=pfx.value;
+const neg=document.getElementById('sg_neg');if(neg)body.negative=neg.value;
+const tca=document.getElementById('sg_tc_areas');if(tca)body.team_color_areas=tca.value;
+const tch=document.getElementById('sg_tc_hint');if(tch)body.team_color_prompt_hint=tch.value;
+const tcs=document.getElementById('sg_tc_hex');if(tcs)body.team_color_sentinel=tcs.value;
+await api(`/faction/${af}`,{method:'POST',body});F=await api('/factions');rart()}
+
+async function saveUnits(){const els=document.querySelectorAll('.udesc');const descs={};els.forEach(el=>{const i=parseInt(el.dataset.idx);descs[i]=el.value});await api(`/faction/${af}/units`,{method:'POST',body:{descs}});F=await api('/factions');rart()}
+
+async function loadMaterials(){
+    if(!su)return;
+    const el=document.getElementById('matPanel');if(!el)return;
+    el.innerHTML='<p style="color:var(--t2);font-size:12px"><span class="spin"></span> Loading materials...</p>';
+    const mats=await api(`/model-materials/${af}/${su.name}`);
+    if(!mats||!mats.length){el.innerHTML='<p style="font-size:12px;color:var(--t3)">No materials found</p>';return}
+    el.innerHTML=`<div style="margin-top:8px;padding:8px;background:var(--bg2);border-radius:6px;border:1px solid var(--brd)">
+        <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">MATERIAL TRANSPARENCY</div>
+        ${mats.map(m=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:12px;color:var(--t2);flex:1">${m.name}</span>
+            <input type="range" min="0" max="100" value="${Math.round(m.alpha*100)}" data-mat="${m.name}" style="width:100px" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-size:11px;color:var(--t3);width:35px">${Math.round(m.alpha*100)}%</span>
+        </div>`).join('')}
+        <button style="font-size:11px;padding:4px 12px;margin-top:4px" onclick="applyTransparency()">Apply</button>
+    </div>`;
+}
+
+async function applyTransparency(){
+    const sliders=document.querySelectorAll('#matPanel input[type=range]');
+    const materials={};
+    sliders.forEach(s=>{materials[s.dataset.mat]=parseInt(s.value)/100});
+    const el=document.getElementById('matPanel');
+    el.innerHTML+='<p style="color:var(--t2);font-size:12px;margin-top:4px"><span class="spin"></span> Applying transparency...</p>';
+    await api('/apply-transparency',{method:'POST',body:{faction:af,unit:su.name,materials}});
+    S=await api('/state');rd();
+}
+
+function rst(){const tt=Object.values(F).reduce((a,f)=>a+f.units.length,0);let ct={};ST.forEach(s=>ct[s]=0);Object.values(S.units||{}).forEach(u=>{if(u.status==='complete'||u.status==='review')ct[u.stage]=(ct[u.stage]||0)+1});
+const dn=Object.values(S.units||{}).filter(u=>u.stage==='export'&&u.status==='complete').length;
+document.getElementById('statSec').innerHTML=`<div class="stats">${[['Total',tt,'var(--t)'],['Prompts',ct.prompt,'var(--amber)'],['Concepts',ct.concept,'var(--cyan)'],['3D Models',ct['3d_model'],'var(--violet)'],['Complete',dn,'var(--green)']].map(([l,v,c])=>`<div class="stat"><div class="stat-l">${l}</div><div class="stat-v" style="color:${c}">${v}</div></div>`).join('')}</div>`}
+
+function rbt(){const f=F[af];if(!f)return;
+const jobs=Object.entries(S.batch_jobs||{}).filter(([_,j])=>j.faction===af);
+const running=jobs.filter(([_,j])=>j.status==='running');
+document.getElementById('batchSec').innerHTML=`<div class="batch-bar">
+<h3>Batch Processing — ${f.name}</h3>
+${running.length?`<span class="sbadge w"><span class="spin"></span> Batch running (${running[0][1].units?.length||0} units)</span>`:''}
+<button class="batch" onclick="startBatch(false)">Batch (manual review)</button>
+<button class="batch" onclick="startBatch(true)">Full auto (quality gate)</button>
+<button class="batch" onclick="regenAllPrompts()">Regenerate all prompts</button>
+</div>`}
+
+async function regenAllPrompts(){
+    if(!confirm(`Regenerate ALL prompts for ${F[af].name}? This will overwrite existing prompts.`))return;
+    await api(`/regenerate-all-prompts/${af}`,{method:'POST'});S=await api('/state');rsb();rd()}
+
+async function startBatch(auto){
+    if(!confirm(`${auto?'FULL AUTO':'Manual review'} batch for all ${F[af].name} units?\n${auto?'Units scoring above threshold will auto-advance.':'You will review each stage.'}`))return;
+    await api('/batch',{method:'POST',body:{faction:af,auto_approve:auto}});S=await api('/state');rbt();rsb()}
+
+function rsb(){const f=F[af];if(!f)return;
+document.getElementById('ulist').innerHTML=f.units.map((u,i)=>{const us=gus(af,u.name),si=ST.indexOf(us.stage),ia=su?.name===u.name;
+return`<div class="ui ${ia?'a':''}" onclick="sel('${u.name}')"><span class="un">${String(i+1).padStart(2,'0')}</span><div class="uinf"><div class="uname">${u.name}</div><div class="urole">${u.role}</div></div><div class="dots">${ST.map((s,j)=>{let c='';if(us.status==='error'&&j===si)c='err';else if(j<si||(j===si&&(us.status==='complete'||us.status==='review')))c='ok';else if(j===si&&us.status==='working')c='go';return`<div class="dot ${c}"></div>`}).join('')}</div></div>`}).join('')}
+
+function sel(n){su=F[af].units.find(u=>u.name===n);rsb();loadDiskImgs().then(()=>rd())}
+
+async function loadDiskImgs(){
+    if(!su){window._diskImgs=null;return}
+    try{const r=await api(`/concept-images/${af}/${su.name}`);window._diskImgs=r.images||null}catch(e){window._diskImgs=null}
+}
+
+function rd(){const e=document.getElementById('detSec');
+if(!su){e.innerHTML=`<div class="empty"><h2>Select a unit</h2><p>Choose a unit to manage its pipeline, or use batch processing above.</p></div>`;return}
+const u=su,us=gus(af,u.name),f=F[af],si=ST.indexOf(us.stage),fc={resistance:'var(--amber)',ascended:'var(--cyan)',chronarch:'var(--violet)'}[af];
+
+let stH=ST.map((s,i)=>{let c='';if(us.status==='error'&&i===si)c='err';else if(i<si||(i===si&&us.status==='complete'))c='ok';else if(i===si)c='go';return`<div class="pstg ${c}"><div class="ic">${SI[s]}</div><div class="lb">${SL[s]}</div></div>`}).join('<div class="pcon">\u2192</div>');
+
+let stB='';
+if(us.status==='working')stB=`<span class="sbadge w"><span class="spin"></span> Working</span>`;
+else if(us.status==='review')stB=`<span class="sbadge r">Review</span>`;
+else if(us.status==='error')stB=`<span class="sbadge e">Error</span>`;
+else if(us.stage==='export'&&us.status==='complete')stB=`<span class="sbadge c">Complete</span>`;
+
+let sc='';
+
+// PROMPT
+if(us.stage==='prompt'||si>0){
+const pr=us.refined_prompt||us.prompt||`${f.prefix}, ${u.desc}, isometric 3D game unit, white background, full body, 3/4 front view, sharp edges, even studio lighting, game-ready asset`;
+sc+=`<div class="sec"><div class="sec-t">Prompt</div>${us.stage==='prompt'&&us.status!=='review'?`<p style="font-size:13px;color:var(--t2);margin-bottom:12px">${u.desc}</p><div class="acts"><button class="p" onclick="genPrompt()" ${us.status==='working'?'disabled':''}>${us.status==='working'?'<span class="spin"></span> Generating...':'Generate with Claude'}</button></div>`:`<textarea id="pe" rows="4">${pr}</textarea><div class="acts">${us.stage==='prompt'?`<button class="s" onclick="approve()">Accept \u2192 generate concept art</button><button onclick="genPrompt()">Regenerate</button><button onclick="savePE()">Save edit</button>`:''}</div>`}</div>`}
+
+// CONCEPT
+if(us.stage==='concept'||si>1){
+const imgs=window._diskImgs||us.concept_images||[],qs=us.quality_scores||{};
+sc+=`<div class="sec"><div class="sec-t">Concept Art (${imgs.length})${Object.keys(qs).length?` — Quality Scored`:''}${us.stage==='concept'?` <button style="font-size:11px;padding:2px 10px;margin-left:8px" onclick="scoreAll()">Score with Claude</button>`:''}</div>
+${imgs.length?`<div class="cgrid">${imgs.map(im=>{const q=qs[im];const ov=q?.overall||0;const cc=ov>=8?'hi':ov>=6?'mid':'lo';
+return`<div class="ccard ${us.selected_concept===im?'sel':''}" onclick="selC('${im}')"><img src="/concepts/${im}" onerror="this.style.display='none'">
+${q?`<div class="cscore ${cc}">${ov}/10 ${q.verdict||''}</div>`:''}
+<div class="cdel" onclick="event.stopPropagation();delC('${im}')" title="Delete">&#128465;</div></div>`}).join('')}</div>
+${us.stage==='concept'?`<div class="acts"><button class="s" onclick="approve()" ${!us.selected_concept?'disabled':''}>Accept \u2192 generate 3D model</button><button class="d" onclick="reject()">Regenerate</button></div>`:''}`:`${us.stage==='concept'&&us.status==='working'?'<div id="comfyProgress"><p style="color:var(--t2)"><span class="spin"></span> Generating in ComfyUI...</p></div>':`<p style="font-size:13px;color:var(--t2);margin-bottom:12px">No concept images were generated. You can go back to edit the prompt, retry concept generation, or upload images manually.</p>
+<div class="acts" style="margin-bottom:12px"><button class="p" onclick="resetTo('prompt')">← Back to Prompt</button><button onclick="reject()">Retry concept generation</button></div>`}
+<div class="upz" onclick="document.getElementById('upl').click()"><p style="font-size:13px;color:var(--t2)">Upload concept art manually</p><input type="file" id="upl" accept="image/*" onchange="upC(this)"></div>`}</div>`}
+
+// 3D MODEL
+if(us.stage==='3d_model'||si>2){
+sc+=`<div class="sec"><div class="sec-t">3D Model</div>${us.status==='working'&&us.stage==='3d_model'?'<div id="meshyProgress"><p style="color:var(--t2)"><span class="spin"></span> Generating via Meshy...</p></div>':us.model_3d_path?`<model-viewer src="/models3d/${us.model_3d_path}" alt="${u.name} 3D model" auto-rotate camera-controls shadow-intensity="1" environment-image="neutral" style="width:100%;height:400px;background:var(--bg2);border-radius:8px;border:1px solid var(--brd);margin-bottom:12px"></model-viewer><p style="color:var(--green);font-size:13px;margin-bottom:8px">\u2713 ${us.model_3d_path}</p><a href="/models3d/${us.model_3d_path}" download style="color:var(--cyan);font-size:13px">Download .glb</a>
+${us.stage==='3d_model'?`<div style="margin-top:12px"><button style="font-size:11px;padding:4px 10px" onclick="loadMaterials()">Material Transparency</button></div><div id="matPanel"></div>
+<div class="acts"><button class="s" onclick="approve()">Accept \u2192 optimize & rig</button><button class="d" onclick="reject()">Regenerate</button></div>`:''}`:'<p style="color:var(--t3);font-size:13px">Waiting...</p>'}</div>`}
+
+// RIGGING + BLENDER
+if(us.stage==='rigging'||si>3){
+const riggedFile=us.rigged_path||us.optimized_path;
+const anims=us.animations||{};
+const animList=Object.entries(anims);
+sc+=`<div class="sec"><div class="sec-t">Rigging & Animation</div>${us.status==='working'&&us.stage==='rigging'?'<div id="meshyProgress"><p style="color:var(--t2)"><span class="spin"></span> Rigging and animating...</p></div>':us.stage==='rigging'&&us.status==='review'?`${riggedFile?`<div style="margin-bottom:8px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">RIGGED MODEL</div><model-viewer src="/optimized/${riggedFile}" alt="${u.name} rigged" auto-rotate camera-controls shadow-intensity="1" environment-image="neutral" style="width:100%;height:400px;background:var(--bg2);border-radius:8px;border:1px solid var(--brd);margin-bottom:12px"></model-viewer>`:''}
+${animList.length?`<div style="margin-top:12px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">ANIMATIONS</div>
+<div style="display:flex;gap:8px;margin-bottom:8px">${animList.map(([name,file])=>`<button onclick="document.getElementById('animViewer').src='/optimized/${file}'" style="font-size:12px;padding:4px 12px;background:var(--bg2);border:1px solid var(--brd);color:var(--t);border-radius:4px;cursor:pointer">${name}</button>`).join('')}</div>
+<model-viewer id="animViewer" src="/optimized/${animList[0][1]}" alt="${u.name} animation" autoplay auto-rotate camera-controls shadow-intensity="1" environment-image="neutral" style="width:100%;height:400px;background:var(--bg2);border-radius:8px;border:1px solid var(--brd);margin-bottom:12px"></model-viewer>
+<div style="display:flex;gap:8px;flex-wrap:wrap">${animList.map(([name,file])=>`<a href="/optimized/${file}" download style="color:var(--cyan);font-size:12px">Download ${name} .glb</a>`).join('')}</div>`:'<p style="font-size:12px;color:var(--t3)">No animations generated</p>'}
+<p style="color:var(--green);font-size:13px;margin-top:8px">\u2713 Rigging complete</p>
+${riggedFile?`<p style="font-size:12px;color:var(--t2)">Rigged: ${riggedFile}</p><a href="/optimized/${riggedFile}" download style="color:var(--cyan);font-size:12px">Download rigged model</a>`:''}
+${!riggedFile&&us.model_3d_path?'<p style="font-size:12px;color:var(--t3)">Using raw model (no rig available)</p>':''}
+<div class="acts"><button class="s" onclick="approve()">Accept \u2192 export</button><button class="d" onclick="reject()">Re-rig & animate</button></div>`:'<p style="color:var(--t3);font-size:13px">Waiting...</p>'}</div>`}
+
+// EXPORT
+if(us.stage==='export'&&us.status==='complete'){
+sc+=`<div class="sec"><div class="sec-t">Export</div><p style="font-size:14px;color:var(--green);font-weight:500">\u2713 ${u.name} pipeline complete!</p>${us.exported_path?`<a href="/outputs_dl/${us.exported_path}" download style="color:var(--cyan);font-size:13px">Download final asset</a>`:''}</div>`}
+
+// HISTORY
+const hist=us.history||[];
+if(hist.length){
+sc+=`<div class="sec"><div class="sec-t">History</div><div class="hist">${[...hist].reverse().slice(0,20).map(h=>`<div><span>${h.t}</span>${h.m}</div>`).join('')}</div></div>`}
+
+let resetBtns='';
+if(us.stage!=='prompt'||us.status==='error'){
+    const prev=ST.slice(0,si);
+    resetBtns=`<select onchange="if(this.value)resetTo(this.value);this.value=''" style="font-size:11px;padding:4px 8px;width:auto;background:var(--bg3);border:1px solid var(--brd);border-radius:6px;color:var(--t2);cursor:pointer"><option value="">↩ Reset to...</option>${prev.map(s=>`<option value="${s}">${SL[s]}</option>`).join('')}${us.status==='error'?`<option value="${us.stage}">${SL[us.stage]} (retry fresh)</option>`:''}</select>`;
+}
+e.innerHTML=`<div class="det"><div class="det-h"><div><div class="det-title">${u.name}</div><div class="det-meta">${u.role} \u2014 SC2: ${u.sc2}</div></div><div style="display:flex;gap:10px;align-items:center">${resetBtns}${stB}<span class="badge" style="background:${fc}18;color:${fc};border:1px solid ${fc}33">${f.name.replace('The ','')}</span></div></div>
+<div class="pbar">${stH}</div>${us.error?`<div class="erbox">${us.error}<br><button onclick="retry()" style="margin-top:8px">Retry</button></div>`:''}${sc}</div>`}
+
+function rl(){
+    const logs=S.log||[];
+    if(!logs.length){document.getElementById('logSec').innerHTML='';return}
+    document.getElementById('logSec').innerHTML=`<details style="margin-top:24px"><summary style="cursor:pointer;font-size:13px;color:var(--t2)">Pipeline Log (${logs.length})</summary><div class="logbox">${logs.slice(-50).map(l=>`<div><span style="color:var(--t3)">${l.t}</span> ${l.m}</div>`).join('')}</div></details>`}
+
+async function genPrompt(){await api('/generate-prompt',{method:'POST',body:{faction:af,unit:su.name}});S=await api('/state');rsb();rd()}
+async function savePE(){const p=document.getElementById('pe')?.value;if(p){await api('/edit-prompt',{method:'POST',body:{faction:af,unit:su.name,prompt:p}});S=await api('/state');rd()}}
+function selC(im){const us=gus(af,su.name);us.selected_concept=im;S.units[`${af}:${su.name}`]=us;rd()}
+async function approve(){
+    const us=gus(af,su.name);if(us.stage==='prompt'){const pe=document.getElementById('pe');if(pe)await api('/edit-prompt',{method:'POST',body:{faction:af,unit:su.name,prompt:pe.value}})}
+    const b={faction:af,unit:su.name};if(us.selected_concept)b.selection=us.selected_concept;
+    await api('/approve',{method:'POST',body:b});S=await api('/state');rsb();rst();rd()}
+async function reject(){await api('/reject',{method:'POST',body:{faction:af,unit:su.name}});S=await api('/state');rsb();rd()}
+async function retry(){await api('/retry',{method:'POST',body:{faction:af,unit:su.name}});S=await api('/state');rsb();rd()}
+async function scoreAll(){await api('/score-concept',{method:'POST',body:{faction:af,unit:su.name}});S=await api('/state');rd()}
+async function upC(inp){if(!inp.files[0])return;const fm=new FormData();fm.append('file',inp.files[0]);await fetch(`/api/upload-concept/${af}/${su.name}`,{method:'POST',body:fm});S=await api('/state');rd()}
+async function delC(fn){if(!confirm(`Delete ${fn}?`))return;await fetch(`/api/concept-image/${af}/${su.name}/${fn}`,{method:'DELETE'});S=await api('/state');await loadDiskImgs();rd()}
+async function resetTo(stage){
+    if(!confirm(`Reset ${su.name} back to "${SL[stage]}" stage? This will clear all progress from that stage onward.`))return;
+    try{
+        const res=await fetch('/api/reset-stage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({faction:af,unit:su.name,target_stage:stage})});
+        if(!res.ok){const e=await res.text();alert('Reset failed: '+e);return}
+        S=await api('/state');rsb();rst();rd();
+    }catch(e){alert('Reset error: '+e.message)}
+}
+
+init();
+</script>
+</body>
+</html>
